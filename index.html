@@ -1,0 +1,2067 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#141413" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>赛博校园生存指南 · 答题</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #141413;
+      --bg-elev: #1a1916;
+      --panel: rgba(250, 249, 245, 0.04);
+      --panel-solid: #23221e;
+      --panel-hover: rgba(250, 249, 245, 0.08);
+      --ink: #faf9f5;
+      --dim: #b0aea5;
+      --mid: #8a8780;
+      --accent: #d97757;
+      --accent-soft: rgba(217, 119, 87, 0.16);
+      --accent-border: rgba(217, 119, 87, 0.45);
+      --ok: #788c5d;
+      --ok-soft: rgba(120, 140, 93, 0.18);
+      --bad: #c45c58;
+      --bad-soft: rgba(196, 92, 88, 0.14);
+      --border: rgba(232, 230, 220, 0.12);
+      --glass: rgba(250, 249, 245, 0.06);
+      --font-display: "Outfit", system-ui, sans-serif;
+      --font-body: "Noto Sans SC", system-ui, sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --cyber-cyan: #49e6d2;
+      --cyber-magenta: #ff4fc9;
+      --cyber-grid: rgba(73, 230, 210, 0.09);
+      --cyber-line: rgba(255, 79, 201, 0.12);
+    }
+
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; }
+    body {
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--bg);
+      background-image:
+        radial-gradient(ellipse 120% 90% at 100% -10%, rgba(255, 79, 201, 0.11) 0%, transparent 55%),
+        radial-gradient(ellipse 100% 70% at 0% 105%, rgba(73, 230, 210, 0.09) 0%, transparent 50%),
+        radial-gradient(ellipse 80% 50% at 50% 50%, rgba(250, 249, 245, 0.02) 0%, transparent 70%);
+      background-color: var(--bg);
+      min-height: 100dvh;
+      overflow-x: hidden;
+      padding: max(12px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) max(96px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(transparent 95%, var(--cyber-grid) 100%),
+        linear-gradient(90deg, transparent 95%, var(--cyber-grid) 100%);
+      background-size: 32px 32px;
+      opacity: 0.38;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(
+        180deg,
+        transparent 0,
+        transparent 3px,
+        rgba(255, 255, 255, 0.012) 3px,
+        rgba(255, 255, 255, 0.012) 4px
+      );
+      mix-blend-mode: screen;
+      opacity: 0.45;
+    }
+
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 5;
+      max-width: min(72rem, 100%);
+      margin: 0 auto;
+    }
+
+    #s-quiz,
+    #s-out {
+      max-width: min(40rem, 100%);
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    /* 答题页：底部留白，避免「下一题」被固定 BGM 挡住；营地不参与 sticky，避免滚动时盖住三关模块 */
+    #s-quiz {
+      padding-bottom: max(5.5rem, calc(env(safe-area-inset-bottom) + 4.25rem));
+    }
+
+    .intro-layout {
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .intro-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.85fr);
+        gap: clamp(24px, 4vw, 48px);
+        align-items: start;
+      }
+      .intro-main { padding-top: clamp(8px, 2vh, 32px); }
+      .intro-aside {
+        position: sticky;
+        top: max(16px, env(safe-area-inset-top));
+        min-height: 200px;
+      }
+    }
+
+    .intro-aside {
+      display: none;
+    }
+    @media (min-width: 900px) {
+      .intro-aside {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        border-radius: 1.25rem;
+        padding: 1.5rem;
+        background:
+          linear-gradient(145deg, rgba(217, 119, 87, 0.12) 0%, transparent 55%),
+          var(--panel);
+        border: 1px solid var(--border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+      .intro-aside .aside-k {
+        font-family: var(--font-display);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin: 0 0 0.5rem;
+      }
+      .intro-aside .aside-p {
+        margin: 0;
+        font-size: 0.9rem;
+        line-height: 1.65;
+        color: var(--dim);
+      }
+      .intro-aside .aside-line {
+        height: 48px;
+        margin: 0.75rem 0 1rem;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(217, 119, 87, 0.12) 22%,
+          rgba(217, 119, 87, 0.22) 50%,
+          rgba(217, 119, 87, 0.12) 78%,
+          transparent 100%
+        );
+        mask-image: linear-gradient(180deg, transparent 0%, #000 42%, #000 58%, transparent 100%);
+        -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 42%, #000 58%, transparent 100%);
+      }
+    }
+
+    .mascot-sandbox {
+      position: relative;
+      z-index: 0;
+      width: 100%;
+      height: 112px;
+      flex-shrink: 0;
+      margin: 0 0 22px;
+      border: 1px solid rgba(232, 230, 220, 0.09);
+      border-radius: 1rem;
+      background:
+        linear-gradient(165deg, rgba(250, 249, 245, 0.06) 0%, rgba(35, 34, 30, 0.5) 45%, rgba(18, 17, 16, 0.85) 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 1px 0 rgba(0, 0, 0, 0.35),
+        0 18px 40px -20px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .mascot-sandbox::after {
+      content: "";
+      position: absolute;
+      left: 8%;
+      right: 8%;
+      bottom: -1px;
+      height: 24px;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(20, 19, 17, 0) 0%, var(--bg) 88%);
+      border-radius: 0 0 16px 16px;
+    }
+
+    .mascot-sandbox-inner {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 28px;
+      bottom: 0;
+      overflow: hidden;
+    }
+
+    .mascot-sandbox-hd {
+      position: absolute;
+      left: 14px;
+      top: 8px;
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      pointer-events: none;
+    }
+
+    .quiz-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+      z-index: 0;
+    }
+
+    .mascot-float {
+      position: absolute;
+      left: 0;
+      top: 0;
+      transform-origin: 50% 100%;
+    }
+
+    .pixel-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text { flex: 1 1 220px; min-width: 0; }
+
+    .mascot-wrap {
+      flex: 0 0 auto;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      background: rgba(0, 0, 0, 0.25);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+      image-rendering: pixelated;
+      image-rendering: -webkit-optimize-contrast;
+    }
+
+    .global-mascot-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 9;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .global-mascot {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 96px;
+      height: 112px;
+      will-change: transform;
+      transform: translate(0, 0);
+    }
+
+    .global-mascot-sprite {
+      position: absolute;
+      left: 10px;
+      top: 44px;
+      width: 76px;
+      height: 76px;
+      padding: 6px;
+      border-radius: 0.65rem;
+      border: 1px solid rgba(73, 230, 210, 0.3);
+      background: linear-gradient(155deg, rgba(73, 230, 210, 0.22) 0%, rgba(0, 0, 0, 0.48) 60%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 8px 20px rgba(0, 0, 0, 0.42),
+        0 0 18px rgba(73, 230, 210, 0.16);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      transition: transform 0.18s var(--ease);
+    }
+
+    .global-mascot.flipped .global-mascot-sprite {
+      transform: scaleX(-1);
+    }
+
+    .global-mascot-bubble {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      transform: translate(-50%, -8px) scale(0.92);
+      min-width: 116px;
+      max-width: 220px;
+      padding: 8px 10px;
+      border-radius: 0.65rem;
+      border: 1px solid rgba(255, 79, 201, 0.45);
+      background: rgba(20, 19, 17, 0.88);
+      color: #f9edf6;
+      font-family: var(--font-display);
+      font-size: 0.66rem;
+      letter-spacing: 0.04em;
+      line-height: 1.35;
+      opacity: 0;
+      transition: opacity 0.22s var(--ease), transform 0.22s var(--ease);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 0 0 1px rgba(255, 79, 201, 0.12),
+        0 0 22px rgba(255, 79, 201, 0.2);
+    }
+
+    .global-mascot-bubble::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 100%;
+      width: 12px;
+      height: 12px;
+      transform: translate(-50%, -6px) rotate(45deg);
+      border-right: 1px solid rgba(255, 79, 201, 0.45);
+      border-bottom: 1px solid rgba(255, 79, 201, 0.45);
+      background: rgba(20, 19, 17, 0.88);
+    }
+
+    .global-mascot-bubble.show {
+      opacity: 1;
+      transform: translate(-50%, -14px) scale(1);
+    }
+
+    canvas.mascot {
+      display: block;
+      width: 72px;
+      height: 72px;
+      image-rendering: pixelated;
+      image-rendering: -webkit-optimize-contrast;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.75rem, 4.5vw, 2.35rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin: 0 0 12px;
+      color: var(--ink);
+    }
+
+    .sub {
+      color: var(--dim);
+      font-size: 0.95rem;
+      line-height: 1.65;
+      max-width: 52ch;
+      margin: 0 0 18px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tag {
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--glass);
+      color: var(--ink);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+    }
+
+    .card {
+      position: relative;
+      background: var(--panel);
+      border: 1px solid rgba(73, 230, 210, 0.14);
+      padding: 1.35rem 1.25rem;
+      margin-bottom: 18px;
+      border-radius: 1.25rem;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 1px 0 rgba(0, 0, 0, 0.2),
+        0 0 0 1px rgba(255, 79, 201, 0.05);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 48px;
+      border-radius: 1.25rem 1.25rem 0 0;
+      pointer-events: none;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 79, 201, 0.11) 0%,
+        rgba(73, 230, 210, 0.06) 45%,
+        transparent 100%
+      );
+    }
+
+    .quiz-head {
+      margin-bottom: 14px;
+    }
+
+    .meter { margin-bottom: 0; }
+
+    .meter-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px 14px;
+      font-family: var(--font-display);
+      margin-bottom: 12px;
+    }
+
+    .meter-top #round-label {
+      flex: 1 1 12rem;
+      min-width: 0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      line-height: 1.45;
+      color: var(--accent);
+    }
+
+    .meter-top #cnt {
+      flex: 0 0 auto;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--dim);
+      white-space: nowrap;
+    }
+
+    .phase-ladder {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 0;
+    }
+
+    .phase-tier {
+      min-width: 0;
+      text-align: left;
+      padding: 12px 10px;
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      background: rgba(0, 0, 0, 0.2);
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      line-height: 1.35;
+      color: var(--dim);
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease), opacity 0.25s var(--ease);
+    }
+
+    .phase-tier .ph-n {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--mid);
+      margin-bottom: 4px;
+    }
+
+    .phase-tier .ph-name {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      word-break: break-all;
+    }
+
+    .phase-tier.future { opacity: 0.45; }
+    .phase-tier.current {
+      opacity: 1;
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px rgba(217, 119, 87, 0.12);
+    }
+
+    .phase-tier.current .ph-n { color: var(--accent); }
+    .phase-tier.done {
+      opacity: 0.95;
+      border-color: rgba(120, 140, 93, 0.45);
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .phase-tier.done .ph-n { color: var(--ok); }
+
+    .phase-gate {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: rgba(14, 13, 12, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      pointer-events: auto;
+    }
+
+    .phase-gate.on { display: flex; }
+
+    .phase-gate-card {
+      max-width: 380px;
+      width: 100%;
+      padding: 28px 22px;
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      background: var(--panel-solid);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      text-align: center;
+    }
+
+    .phase-gate-card h2 {
+      font-family: var(--font-display);
+      margin: 0 0 10px;
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ok);
+    }
+
+    .phase-gate-card p {
+      margin: 0 0 20px;
+      font-size: 0.94rem;
+      color: var(--dim);
+      line-height: 1.6;
+    }
+
+    .phase-gate-card .ph-next-name {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .bar {
+      height: 6px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.35);
+      overflow: hidden;
+      border-radius: 999px;
+    }
+
+    .bar > i {
+      display: block;
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--ok), var(--accent));
+      transition: width 0.4s var(--ease);
+    }
+
+    .bubble {
+      margin: 0 0 18px;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      background: rgba(0, 0, 0, 0.22);
+    }
+
+    .bubble .who {
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .bubble p { margin: 0; font-size: 0.92rem; line-height: 1.65; color: var(--dim); }
+
+    .q {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin: 0 0 16px;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .opts { display: flex; flex-direction: column; gap: 10px; }
+
+    .opt {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      text-align: left;
+      padding: 14px 16px;
+      cursor: pointer;
+      min-height: 48px;
+      border-radius: 0.85rem;
+      transition: transform 0.12s var(--ease), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+    }
+
+    .opt:hover:not(:disabled) {
+      background: var(--panel-hover);
+      border-color: var(--accent-border);
+    }
+
+    .opt:active:not(:disabled) { transform: scale(0.98); }
+    .opt:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    .opt:disabled { cursor: default; opacity: 1; }
+    .opt.ok {
+      border-color: rgba(120, 140, 93, 0.65);
+      color: #c4d4a8;
+      background: var(--ok-soft);
+    }
+    .opt.bad {
+      border-color: rgba(196, 92, 88, 0.55);
+      color: #e8a8a5;
+      background: var(--bad-soft);
+    }
+    .opt.dim:disabled:not(.ok) { opacity: 0.42; }
+
+    .btn {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      font-family: var(--font-body);
+      color: #141413;
+      border: 1px solid rgba(0, 0, 0, 0.15);
+      border-radius: 0.9rem;
+      cursor: pointer;
+      background: var(--accent);
+      transition: transform 0.12s var(--ease), filter 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(217, 119, 87, 0.25);
+    }
+
+    .btn:hover { filter: brightness(1.06); }
+    .btn:active { transform: scale(0.98); }
+    .btn:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .btn.ghost {
+      margin-top: 12px;
+      background: transparent;
+      color: var(--dim);
+      border: 1px dashed var(--border);
+      box-shadow: none;
+    }
+
+    .btn.ghost:hover { color: var(--ink); border-color: var(--mid); }
+
+    .form-title {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .form-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--dim);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field input::placeholder {
+      color: var(--mid);
+      opacity: 0.85;
+    }
+
+    .field input:focus {
+      border-color: var(--accent-border);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .field-err {
+      margin: 10px 0 0;
+      font-size: 0.86rem;
+      color: var(--bad);
+      min-height: 1.25em;
+    }
+
+    .submit-status {
+      margin: 12px 0 0;
+      font-size: 0.86rem;
+      color: var(--dim);
+      text-align: center;
+    }
+
+    .screen { display: none; }
+    .screen.on { display: block; }
+
+    .score {
+      font-family: var(--font-display);
+      font-size: clamp(2.75rem, 8vw, 3.5rem);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      color: var(--accent);
+      margin: 8px 0 6px;
+    }
+
+    .role { font-size: 1.15rem; font-weight: 600; margin: 12px 0 8px; letter-spacing: -0.02em; }
+    .blurb { color: var(--dim); font-size: 0.92rem; line-height: 1.65; margin: 0 0 16px; max-width: 52ch; }
+
+    .hint {
+      text-align: left;
+      font-size: 0.88rem;
+      color: var(--dim);
+      margin-top: 18px;
+      line-height: 1.55;
+      max-width: 52ch;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hint code {
+      font-size: 0.84rem;
+      word-break: break-all;
+      color: var(--accent);
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(217, 119, 87, 0.1);
+    }
+
+    .music-fab {
+      position: fixed;
+      z-index: 50;
+      right: max(14px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 16px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--panel-solid);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      transition: transform 0.12s var(--ease), border-color 0.2s;
+    }
+
+    .music-fab svg { flex-shrink: 0; opacity: 0.85; }
+
+    .music-fab:hover { border-color: var(--accent-border); }
+    .music-fab:active { transform: scale(0.97); }
+
+    .music-fab[aria-pressed="true"] {
+      background: rgba(217, 119, 87, 0.15);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    .attr {
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: var(--dim);
+      margin-top: 12px;
+    }
+
+    .intro-line { opacity: 0; animation: rise 0.55s var(--ease) forwards; }
+    .intro-line.d1 { animation-delay: 0.04s; }
+    .intro-line.d2 { animation-delay: 0.1s; }
+    .intro-line.d3 { animation-delay: 0.16s; }
+    .intro-line.d4 { animation-delay: 0.22s; }
+    .intro-line.d5 { animation-delay: 0.28s; }
+    .intro-line.d6 { animation-delay: 0.34s; }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-line { opacity: 1; animation: none; }
+      .opt:active:not(:disabled),
+      .btn:active,
+      .music-fab:active { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="global-mascot-layer" id="global-mascot-layer" aria-hidden="true">
+    <div class="global-mascot" id="global-mascot-m">
+      <div class="global-mascot-bubble" id="global-bubble-m">早八前先吃一口 bug。</div>
+      <div class="global-mascot-sprite">
+        <canvas class="mascot" id="mascot-global-m" width="32" height="32"></canvas>
+      </div>
+    </div>
+    <div class="global-mascot" id="global-mascot-f">
+      <div class="global-mascot-bubble" id="global-bubble-f">DDL 没到就是未来可期。</div>
+      <div class="global-mascot-sprite">
+        <canvas class="mascot" id="mascot-global-f" width="32" height="32"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <audio id="bgm" loop playsinline preload="auto"></audio>
+
+  <button type="button" class="music-fab" id="bgm-toggle" aria-pressed="false" title="背景音乐">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M9 18V5l12-2v13" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
+    </svg>
+    <span id="bgm-label">BGM</span>
+  </button>
+
+  <div class="wrap">
+    <section id="s-intro" class="screen on" aria-live="polite">
+      <div class="intro-layout">
+      <div class="intro-main">
+      <div class="pixel-hero">
+        <div class="hero-text">
+          <div class="brand intro-line d1">人工智能学院 · 娱乐答题</div>
+          <h1 class="intro-line d2">赛博校园生存指南</h1>
+          <p class="sub intro-line d3">三关递进、题目洗牌；大约 10～15 分钟，正经里掺梗。像素小人在营地闲逛，答题节奏由你掌控。</p>
+        </div>
+      </div>
+      <div class="tags intro-line d4">
+        <span class="tag">手机可玩</span>
+        <span class="tag">校园梗</span>
+        <span class="tag">无登录</span>
+      </div>
+      <div class="card intro-line d5">
+        <p style="margin:0;font-size:0.92rem;line-height:1.65;color:var(--dim)">题目<strong style="color:var(--accent)">三关递进</strong>。开始闯关后，上方依次出现<strong style="color:var(--accent)">像素营地</strong>、三关进度与题目。每关结束会过渡至下一层。选对加分，选错……也能毕业。</p>
+      </div>
+      <div class="card form-card intro-line d6">
+        <p class="form-title">答题前登记</p>
+        <div class="form-grid">
+          <label class="field" for="field-name">
+            <span class="field-label">姓名</span>
+            <input id="field-name" name="name" type="text" autocomplete="name" maxlength="64" placeholder="必填" />
+          </label>
+          <label class="field" for="field-class">
+            <span class="field-label">班级</span>
+            <input id="field-class" name="class" type="text" autocomplete="organization-name" maxlength="64" placeholder="必填" />
+          </label>
+          <label class="field" for="field-student-id">
+            <span class="field-label">学号</span>
+            <input id="field-student-id" name="studentId" type="text" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="必填" />
+          </label>
+        </div>
+        <p id="field-err" class="field-err" role="alert"></p>
+      </div>
+      <button type="button" class="btn" id="go">开始闯关</button>
+      <p class="hint">打开方式：在本目录运行 <code>npm start</code> 后浏览器访问 <code>http://localhost:5173</code>，成绩可上传后台并导出 Excel；仅双击打开 html 时无法提交。</p>
+      <p class="attr" id="bgm-status">音乐：加载中…</p>
+      <p id="fatal" class="hint" style="display:none;color:var(--bad);text-align:center"></p>
+      </div>
+      <aside class="intro-aside" aria-hidden="true">
+        <p class="aside-k">Flow</p>
+        <p class="aside-p">同一套题库会随机分关、选项会洗牌；适合课间刷一关，也适合一口气通关。</p>
+        <div class="aside-line"></div>
+        <p class="aside-k">Tip</p>
+        <p class="aside-p">本地双击 bat 直接打开即可；若音频被拦截，点右下角 BGM 一次即可。</p>
+      </aside>
+      </div>
+    </section>
+
+    <section id="s-quiz" class="screen" aria-live="polite">
+      <div class="quiz-flow">
+        <div id="mascot-sandbox" class="mascot-sandbox" aria-hidden="true">
+          <span class="mascot-sandbox-hd">像素营地</span>
+          <div id="mascot-sandbox-inner" class="mascot-sandbox-inner">
+            <div class="mascot-float" id="mascot-float-m">
+              <div class="mascot-wrap">
+                <canvas class="mascot" id="mascot-walk-m" width="32" height="32"></canvas>
+              </div>
+            </div>
+            <div class="mascot-float" id="mascot-float-f">
+              <div class="mascot-wrap">
+                <canvas class="mascot" id="mascot-walk-f" width="32" height="32"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="phase-ladder" id="phase-ladder" aria-hidden="true">
+          <div class="phase-tier" data-phase="0"><span class="ph-n">①</span><span class="ph-name">日常与教务</span></div>
+          <div class="phase-tier" data-phase="1"><span class="ph-n">②</span><span class="ph-name">科研与论文</span></div>
+          <div class="phase-tier" data-phase="2"><span class="ph-n">③</span><span class="ph-name">综合与毕业</span></div>
+        </div>
+        <div class="meter">
+          <div class="meter-top"><span id="round-label">ROUND</span><span id="cnt">0 / 0</span></div>
+          <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="pbar">
+            <i id="fill"></i>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="quiz-head">
+          <div style="flex:1;min-width:0">
+            <div class="bubble">
+              <div class="who" id="who"></div>
+              <p id="line"></p>
+            </div>
+            <p class="q" id="ask"></p>
+          </div>
+        </div>
+        <div class="opts" id="opts"></div>
+      </div>
+      <button type="button" class="btn" id="next" style="display:none">下一题</button>
+    </section>
+
+    <div id="phase-gate" class="phase-gate" aria-hidden="true">
+      <div class="phase-gate-card">
+        <h2 id="phase-gate-title">本关完成</h2>
+        <p id="phase-gate-sub">准备进入下一阶段。</p>
+        <button type="button" class="btn" id="phase-next">进入下一关</button>
+      </div>
+    </div>
+
+    <section id="s-out" class="screen" aria-live="polite">
+      <div class="pixel-hero">
+        <div class="hero-text">
+          <h1>结算</h1>
+          <p class="sub">你的人设已生成（仅供娱乐）</p>
+        </div>
+      </div>
+      <div class="card">
+        <div class="score" id="num">0</div>
+        <p style="margin:0;font-size:0.9rem;color:var(--dim)">分（满分 <span id="max">0</span>）</p>
+        <p class="role" id="role"></p>
+        <p class="blurb" id="txt"></p>
+        <p id="submit-status" class="submit-status" aria-live="polite"></p>
+        <button type="button" class="btn" id="again">再玩一次</button>
+        <button type="button" class="btn ghost" id="copy">复制成绩去炫耀</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+(function () {
+  var fatal = document.getElementById("fatal");
+  function fail(msg) {
+    if (fatal) {
+      fatal.style.display = "block";
+      fatal.textContent = "页面脚本未加载完整：" + msg;
+    }
+    throw new Error(msg);
+  }
+
+  /* —— 我的世界风格方块人（Steve / Alex 式四肢摆动 + 走路顿帧） —— */
+  var BG = "#1f1b18";
+  var MC = {
+    skin: "#d4a574",
+    skinS: "#c49a6c",
+    hairM: "#4a3020",
+    hairF: "#5c4037",
+    shirtM: "#00a89c",
+    shirtM2: "#008878",
+    shirtF: "#c0609a",
+    shirtF2: "#903878",
+    pants: "#2c3d6e",
+    pantsF: "#4a3058",
+    shoe: "#101010",
+    shoeHi: "#2a2a2a",
+    eye: "#1a1408",
+    winMouth: "#3d2918"
+  };
+
+  function mcFill(ctx, x, y, w, h, c) {
+    ctx.fillStyle = c;
+    ctx.fillRect(x, y, w, h);
+  }
+
+  /** phase 0..3：左右腿交替前伸 + 手臂反向摆动 + 半拍身体上下 1px（类 MC 走路） */
+  function drawDude(ctx, frame, mood) {
+    var phase = frame & 3;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, 32, 32);
+    mcFill(ctx, 0, 0, 32, 32, BG);
+    var bob = (phase === 1 || phase === 3) ? 1 : 0;
+    ctx.translate(0, bob);
+    var lx = [0, 1, 0, -1][phase];
+    var rx = [0, -1, 0, 1][phase];
+    var armL = -rx;
+    var armR = -lx;
+    mcFill(ctx, 9 + lx, 21, 4, 7, MC.pants);
+    mcFill(ctx, 17 + rx, 21, 4, 7, MC.pants);
+    mcFill(ctx, 9 + lx, 27, 4, 2, MC.shoe);
+    mcFill(ctx, 17 + rx, 27, 4, 2, MC.shoe);
+    mcFill(ctx, 10 + lx, 28, 4, 1, MC.shoeHi);
+    mcFill(ctx, 18 + rx, 28, 4, 1, MC.shoeHi);
+    mcFill(ctx, 10, 14, 12, 8, MC.shirtM);
+    mcFill(ctx, 10, 16, 12, 2, MC.shirtM2);
+    mcFill(ctx, 6 + armL, 14, 3, 8, MC.shirtM);
+    mcFill(ctx, 21 + armR, 14, 3, 8, MC.shirtM);
+    mcFill(ctx, 7 + armL, 21, 2, 3, MC.skin);
+    mcFill(ctx, 21 + armR, 21, 2, 3, MC.skin);
+    mcFill(ctx, 9, 5, 14, 10, MC.skin);
+    mcFill(ctx, 9, 3, 14, 4, MC.hairM);
+    mcFill(ctx, 9, 5, 2, 6, MC.hairM);
+    mcFill(ctx, 21, 5, 2, 6, MC.hairM);
+    if (mood === "win") {
+      mcFill(ctx, 12, 10, 2, 2, MC.eye);
+      mcFill(ctx, 18, 10, 2, 2, MC.eye);
+      mcFill(ctx, 13, 13, 6, 1, MC.winMouth);
+    } else if (mood === "lose") {
+      mcFill(ctx, 12, 10, 2, 2, MC.eye);
+      mcFill(ctx, 18, 10, 2, 2, MC.eye);
+      mcFill(ctx, 14, 13, 4, 1, MC.winMouth);
+    } else {
+      mcFill(ctx, 12, 10, 2, 2, MC.eye);
+      mcFill(ctx, 18, 10, 2, 2, MC.eye);
+      mcFill(ctx, 14, 12, 4, 1, MC.winMouth);
+    }
+    ctx.restore();
+  }
+
+  function drawGirl(ctx, frame, mood) {
+    var phase = frame & 3;
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, 32, 32);
+    mcFill(ctx, 0, 0, 32, 32, BG);
+    var bob = (phase === 1 || phase === 3) ? 1 : 0;
+    ctx.translate(0, bob);
+    var lx = [0, 1, 0, -1][phase];
+    var rx = [0, -1, 0, 1][phase];
+    var armL = -rx;
+    var armR = -lx;
+    mcFill(ctx, 9 + lx, 21, 4, 7, MC.pantsF);
+    mcFill(ctx, 17 + rx, 21, 4, 7, MC.pantsF);
+    mcFill(ctx, 9 + lx, 27, 4, 2, MC.shoe);
+    mcFill(ctx, 17 + rx, 27, 4, 2, MC.shoe);
+    mcFill(ctx, 10 + lx, 28, 4, 1, MC.shoeHi);
+    mcFill(ctx, 18 + rx, 28, 4, 1, MC.shoeHi);
+    mcFill(ctx, 10, 14, 12, 8, MC.shirtF);
+    mcFill(ctx, 10, 16, 12, 2, MC.shirtF2);
+    mcFill(ctx, 6 + armL, 14, 3, 8, MC.shirtF);
+    mcFill(ctx, 21 + armR, 14, 3, 8, MC.shirtF);
+    mcFill(ctx, 7 + armL, 21, 2, 3, MC.skin);
+    mcFill(ctx, 21 + armR, 21, 2, 3, MC.skin);
+    mcFill(ctx, 9, 5, 14, 10, MC.skin);
+    mcFill(ctx, 8, 2, 16, 6, MC.hairF);
+    mcFill(ctx, 8, 6, 3, 8, MC.hairF);
+    mcFill(ctx, 21, 6, 3, 8, MC.hairF);
+    mcFill(ctx, 8, 8, 2, 5, MC.hairF);
+    mcFill(ctx, 22, 8, 2, 5, MC.hairF);
+    if (mood === "win") {
+      mcFill(ctx, 12, 10, 2, 2, MC.eye);
+      mcFill(ctx, 18, 10, 2, 2, MC.eye);
+      mcFill(ctx, 13, 13, 6, 1, MC.winMouth);
+    } else if (mood === "lose") {
+      mcFill(ctx, 12, 10, 2, 2, MC.eye);
+      mcFill(ctx, 18, 10, 2, 2, MC.eye);
+      mcFill(ctx, 14, 13, 4, 1, MC.winMouth);
+    } else {
+      mcFill(ctx, 12, 10, 2, 2, MC.eye);
+      mcFill(ctx, 18, 10, 2, 2, MC.eye);
+      mcFill(ctx, 14, 12, 4, 1, MC.winMouth);
+    }
+    ctx.restore();
+  }
+
+  var animT = 0;
+  var mascots = [];
+  var reduceMotion = false;
+  try {
+    reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  } catch (e1) {}
+
+  var wander = [];
+  var WANDER_GAP = 12;
+  var globalWander = [];
+  var globalTalkTimers = {};
+  var talkCooldown = 0;
+  var MEME_LINES = [
+    ["别急，先 `npm start`，玄学就退散了。", "早八不一定起，但日志一定要看。"],
+    ["这题我会：把焦虑编译成行动。", "DDL 没到之前，一切都有缓存。"],
+    ["你写注释像情书，未来的你会回谢。", "组会发言三步走：先结论，再证据，最后求生欲。"],
+    ["今天的 KPI：不做赛博鸽子。", "再点一次运行，也许就是命中正确 seed。"],
+    ["报错不是审判，是线索。", "被 bug 教做人，也算成长型收益。"],
+    ["别问，问就是在和模型互相驯化。", "导师说不难，通常是宇宙级模糊量词。"]
+  ];
+
+  function getSandboxSize() {
+    var inner = document.getElementById("mascot-sandbox-inner");
+    if (!inner) return { w: 300, h: 90 };
+    var r = inner.getBoundingClientRect();
+    return { w: Math.max(1, r.width), h: Math.max(1, r.height) };
+  }
+
+  function measureFloat(el) {
+    if (!el) return { w: 96, h: 96 };
+    var r = el.getBoundingClientRect();
+    return { w: Math.max(1, r.width), h: Math.max(1, r.height) };
+  }
+
+  function rectsTooClose(a, b, g) {
+    g = g == null ? WANDER_GAP : g;
+    return !(a.x + a.w + g <= b.x || b.x + b.w + g <= a.x || a.y + a.h + g <= b.y || b.y + b.h + g <= a.y);
+  }
+
+  function resetWander() {
+    wander.length = 0;
+    var fm = document.getElementById("mascot-float-m");
+    var ff = document.getElementById("mascot-float-f");
+    if (!fm || !ff) return false;
+    var sz = getSandboxSize();
+    var vw = sz.w;
+    var vh = sz.h;
+    if (vw < 32 || vh < 32) return false;
+    var sm = measureFloat(fm);
+    var sf = measureFloat(ff);
+    function makeAgent(el, w, h, x, y) {
+      var ang = Math.random() * Math.PI * 2;
+      var spd = 0.3 + Math.random() * 0.36;
+      return {
+        el: el,
+        w: w,
+        h: h,
+        x: x,
+        y: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        t: (Math.random() * 80) | 0,
+        walkFrame: Math.random() * 8
+      };
+    }
+    var x0 = Math.random() * Math.max(0, vw - sm.w);
+    var y0 = Math.random() * Math.max(0, vh - sm.h);
+    wander.push(makeAgent(fm, sm.w, sm.h, x0, y0));
+    var first = wander[0];
+    var placed = false;
+    var tTry;
+    for (tTry = 0; tTry < 60; tTry++) {
+      var x1 = Math.random() * Math.max(0, vw - sf.w);
+      var y1 = Math.random() * Math.max(0, vh - sf.h);
+      var cand = { x: x1, y: y1, w: sf.w, h: sf.h };
+      if (!rectsTooClose(first, cand, WANDER_GAP)) {
+        wander.push(makeAgent(ff, sf.w, sf.h, x1, y1));
+        placed = true;
+        break;
+      }
+    }
+    if (!placed) {
+      var x1 = Math.min(vw - sf.w - 4, first.x + first.w + WANDER_GAP + 8);
+      var y1 = Math.min(vh - sf.h - 4, first.y);
+      if (x1 > vw - sf.w) x1 = Math.max(4, first.x - sf.w - WANDER_GAP - 8);
+      wander.push(makeAgent(ff, sf.w, sf.h, Math.max(0, x1), Math.max(0, y1)));
+    }
+    return true;
+  }
+
+  function clampWander(vw, vh) {
+    wander.forEach(function (a) {
+      var aw = a.w;
+      var ah = a.h;
+      if (a.x < 0) { a.x = 0; a.vx = Math.abs(a.vx); }
+      if (a.y < 0) { a.y = 0; a.vy = Math.abs(a.vy); }
+      if (a.x + aw > vw) { a.x = vw - aw; a.vx = -Math.abs(a.vx); }
+      if (a.y + ah > vh) { a.y = vh - ah; a.vy = -Math.abs(a.vy); }
+    });
+  }
+
+  function separatePair(a, b) {
+    var G = WANDER_GAP;
+    var aax1 = a.x - G;
+    var aay1 = a.y - G;
+    var aax2 = a.x + a.w + G;
+    var aay2 = a.y + a.h + G;
+    var bbx1 = b.x - G;
+    var bby1 = b.y - G;
+    var bbx2 = b.x + b.w + G;
+    var bby2 = b.y + b.h + G;
+    var ox = Math.min(aax2, bbx2) - Math.max(aax1, bbx1);
+    var oy = Math.min(aay2, bby2) - Math.max(aay1, bby1);
+    if (ox <= 0 || oy <= 0) return;
+    var push;
+    if (ox < oy) {
+      push = ox * 0.52 + 0.5;
+      if (a.x + a.w * 0.5 < b.x + b.w * 0.5) {
+        a.x -= push;
+        b.x += push;
+      } else {
+        a.x += push;
+        b.x -= push;
+      }
+    } else {
+      push = oy * 0.52 + 0.5;
+      if (a.y + a.h * 0.5 < b.y + b.h * 0.5) {
+        a.y -= push;
+        b.y += push;
+      } else {
+        a.y += push;
+        b.y -= push;
+      }
+    }
+    var mx = (a.x + a.w * 0.5) - (b.x + b.w * 0.5);
+    var my = (a.y + a.h * 0.5) - (b.y + b.h * 0.5);
+    var d = Math.sqrt(mx * mx + my * my) || 0.01;
+    mx /= d;
+    my /= d;
+    a.vx += mx * 0.06;
+    a.vy += my * 0.06;
+    b.vx -= mx * 0.06;
+    b.vy -= my * 0.06;
+  }
+
+  function capVel(a, cap) {
+    var sp = Math.sqrt(a.vx * a.vx + a.vy * a.vy);
+    if (sp > cap && sp > 0) {
+      a.vx *= cap / sp;
+      a.vy *= cap / sp;
+    }
+  }
+
+  function stepWander() {
+    if (reduceMotion) return;
+    var sz = getSandboxSize();
+    var vw = sz.w;
+    var vh = sz.h;
+    if (vw < 32 || vh < 32) return;
+    wander.forEach(function (a) {
+      a.x += a.vx;
+      a.y += a.vy;
+      a.t += 1;
+      var sp0 = Math.sqrt(a.vx * a.vx + a.vy * a.vy);
+      a.walkFrame += sp0 > 0.04 ? sp0 * 0.52 : 0.2;
+      if ((a.t % 96) === 0) {
+        a.vx += (Math.random() - 0.5) * 0.22;
+        a.vy += (Math.random() - 0.5) * 0.22;
+        capVel(a, 0.72);
+        sp0 = Math.sqrt(a.vx * a.vx + a.vy * a.vy);
+        if (sp0 < 0.12 && sp0 > 0) {
+          a.vx *= 0.2 / sp0;
+          a.vy *= 0.2 / sp0;
+        }
+      }
+    });
+    clampWander(vw, vh);
+    if (wander.length === 2) {
+      separatePair(wander[0], wander[1]);
+      clampWander(vw, vh);
+    }
+    wander.forEach(function (a) {
+      capVel(a, 0.74);
+      var flip = a.vx < 0;
+      var tx = Math.round(a.x * 100) / 100;
+      var ty = Math.round(a.y * 100) / 100;
+      a.el.style.transform = "translate(" + tx + "px," + ty + "px)" + (flip ? " scaleX(-1)" : "");
+    });
+  }
+
+  function placeWanderStatic() {
+    if (!reduceMotion || wander.length === 0) return;
+    var sz = getSandboxSize();
+    var vw = sz.w;
+    var vh = sz.h;
+    if (vw < 32 || vh < 32) return;
+    wander.forEach(function (a, idx) {
+      var x = (vw - a.w) * (idx === 0 ? 0.28 : 0.62);
+      var y = Math.max(0, vh - a.h - 6);
+      a.el.style.transform = "translate(" + (x | 0) + "px," + (y | 0) + "px)";
+    });
+  }
+
+  function viewportSize() {
+    return {
+      w: Math.max(320, window.innerWidth || document.documentElement.clientWidth || 320),
+      h: Math.max(320, window.innerHeight || document.documentElement.clientHeight || 320)
+    };
+  }
+
+  function resetGlobalWander() {
+    globalWander.length = 0;
+    var gm = document.getElementById("global-mascot-m");
+    var gf = document.getElementById("global-mascot-f");
+    if (!gm || !gf) return false;
+    var vp = viewportSize();
+    function makeWalker(el, x, y) {
+      var rect = el.getBoundingClientRect();
+      var w = Math.max(72, rect.width || 96);
+      var h = Math.max(96, rect.height || 112);
+      var ang = Math.random() * Math.PI * 2;
+      var spd = 0.32 + Math.random() * 0.28;
+      return {
+        el: el,
+        w: w,
+        h: h,
+        x: x,
+        y: y,
+        vx: Math.cos(ang) * spd,
+        vy: Math.sin(ang) * spd,
+        walkFrame: Math.random() * 8,
+        t: (Math.random() * 120) | 0
+      };
+    }
+    var p1x = Math.random() * Math.max(0, vp.w - 120);
+    var p1y = Math.random() * Math.max(0, vp.h - 140);
+    var p2x = Math.random() * Math.max(0, vp.w - 120);
+    var p2y = Math.random() * Math.max(0, vp.h - 140);
+    globalWander.push(makeWalker(gm, p1x, p1y));
+    globalWander.push(makeWalker(gf, p2x, p2y));
+    return true;
+  }
+
+  function showGlobalBubble(id, text, keepMs) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = text;
+    el.classList.add("show");
+    if (globalTalkTimers[id]) clearTimeout(globalTalkTimers[id]);
+    globalTalkTimers[id] = setTimeout(function () {
+      el.classList.remove("show");
+    }, keepMs || 2600);
+  }
+
+  function randomTalk() {
+    if (document.hidden) return;
+    var pair = MEME_LINES[(Math.random() * MEME_LINES.length) | 0];
+    var first = Math.random() > 0.5 ? "m" : "f";
+    var second = first === "m" ? "f" : "m";
+    showGlobalBubble("global-bubble-" + first, pair[0], 2600);
+    setTimeout(function () {
+      showGlobalBubble("global-bubble-" + second, pair[1], 2400);
+    }, 460 + ((Math.random() * 520) | 0));
+  }
+
+  function stepGlobalWander() {
+    if (!globalWander.length) return;
+    if (reduceMotion) {
+      var vpStatic = viewportSize();
+      globalWander.forEach(function (a, idx) {
+        var tx = idx === 0 ? Math.max(12, vpStatic.w * 0.22) : Math.max(24, vpStatic.w * 0.68);
+        var ty = Math.max(12, vpStatic.h * 0.72);
+        a.el.style.transform = "translate(" + (tx | 0) + "px," + (ty | 0) + "px)";
+      });
+      return;
+    }
+    var vp = viewportSize();
+    globalWander.forEach(function (a) {
+      a.x += a.vx;
+      a.y += a.vy;
+      a.t += 1;
+      var sp = Math.sqrt(a.vx * a.vx + a.vy * a.vy);
+      a.walkFrame += sp > 0.05 ? sp * 0.56 : 0.22;
+      if ((a.t % 110) === 0) {
+        a.vx += (Math.random() - 0.5) * 0.18;
+        a.vy += (Math.random() - 0.5) * 0.18;
+        capVel(a, 0.78);
+      }
+      if (a.x < 0) { a.x = 0; a.vx = Math.abs(a.vx); }
+      if (a.y < 0) { a.y = 0; a.vy = Math.abs(a.vy); }
+      if (a.x + a.w > vp.w) { a.x = vp.w - a.w; a.vx = -Math.abs(a.vx); }
+      if (a.y + a.h > vp.h) { a.y = vp.h - a.h; a.vy = -Math.abs(a.vy); }
+    });
+    if (globalWander.length === 2) {
+      separatePair(globalWander[0], globalWander[1]);
+    }
+    globalWander.forEach(function (a) {
+      var tx = Math.round(a.x * 100) / 100;
+      var ty = Math.round(a.y * 100) / 100;
+      a.el.style.transform = "translate(" + tx + "px," + ty + "px)";
+      a.el.classList.toggle("flipped", a.vx < 0);
+    });
+    if (talkCooldown <= 0 && Math.random() > 0.992) {
+      randomTalk();
+      talkCooldown = 140;
+    } else if (talkCooldown > 0) {
+      talkCooldown -= 1;
+    }
+  }
+
+  var wanderReady = false;
+  window.addEventListener("resize", function () {
+    if (!wanderReady) return;
+    wander.forEach(function (a) {
+      var r = measureFloat(a.el);
+      a.w = r.w;
+      a.h = r.h;
+    });
+    var sz = getSandboxSize();
+    var vw = sz.w;
+    var vh = sz.h;
+    wander.forEach(function (a) {
+      a.x = Math.min(a.x, Math.max(0, vw - a.w));
+      a.y = Math.min(a.y, Math.max(0, vh - a.h));
+    });
+    if (reduceMotion) placeWanderStatic();
+    if (globalWander.length) {
+      var vp = viewportSize();
+      globalWander.forEach(function (a) {
+        var rect = a.el.getBoundingClientRect();
+        a.w = Math.max(72, rect.width || 96);
+        a.h = Math.max(96, rect.height || 112);
+        a.x = Math.min(a.x, Math.max(0, vp.w - a.w));
+        a.y = Math.min(a.y, Math.max(0, vp.h - a.h));
+      });
+    }
+  });
+
+  function startMascotLoop() {
+    function tick() {
+      try {
+        if (!wanderReady) {
+          if (resetWander()) {
+            wanderReady = true;
+            if (reduceMotion) placeWanderStatic();
+          }
+        }
+        stepWander();
+        if (!globalWander.length) resetGlobalWander();
+        stepGlobalWander();
+        animT++;
+        var mood = "idle";
+        var elOut = document.getElementById("s-out");
+        if (elOut && elOut.classList.contains("on")) mood = "win";
+        var idWalk = { "mascot-walk-m": 0, "mascot-walk-f": 1 };
+        var idGlobal = { "mascot-global-m": 0, "mascot-global-f": 1 };
+        mascots.forEach(function (c) {
+          if (!c || !c.getContext) return;
+          var ctx = c.getContext("2d");
+          if (!ctx) return;
+          var face = mood === "win" ? "win" : "idle";
+          var isF = c.id === "mascot-walk-f";
+          if (c.id === "mascot-global-f") isF = true;
+          var wi = idWalk[c.id];
+          var wa = wi == null ? null : wander[wi];
+          if (!wa && idGlobal[c.id] != null) wa = globalWander[idGlobal[c.id]];
+          var sp = wa ? Math.sqrt(wa.vx * wa.vx + wa.vy * wa.vy) : 0;
+          var frame = wa && !reduceMotion && sp > 0.065 ? ((wa.walkFrame * 0.5) | 0) : (animT >> 2);
+          if (isF) drawGirl(ctx, frame, face);
+          else drawDude(ctx, frame, face);
+        });
+      } catch (err) {
+        if (typeof console !== "undefined" && console.warn) console.warn("mascot", err);
+      }
+      requestAnimationFrame(tick);
+    }
+    tick();
+  }
+
+  var sfxCtx = null;
+  function playClick() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!sfxCtx) sfxCtx = new AC();
+      if (sfxCtx.state === "suspended") sfxCtx.resume();
+      var t0 = sfxCtx.currentTime;
+      var osc = sfxCtx.createOscillator();
+      var g = sfxCtx.createGain();
+      osc.type = "square";
+      osc.frequency.setValueAtTime(880, t0);
+      osc.frequency.exponentialRampToValueAtTime(420, t0 + 0.04);
+      g.gain.setValueAtTime(0.07, t0);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.06);
+      osc.connect(g);
+      g.connect(sfxCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + 0.07);
+    } catch (e) {}
+  }
+
+  try {
+  var bgm = document.getElementById("bgm");
+  var bgmToggle = document.getElementById("bgm-toggle");
+  var bgmStatus = document.getElementById("bgm-status");
+
+  function setBgmStatus(text) {
+    if (bgmStatus) bgmStatus.textContent = text;
+  }
+
+  function syncBgmButton() {
+    if (!bgmToggle || !bgm) return;
+    var on = !bgm.paused;
+    bgmToggle.setAttribute("aria-pressed", on ? "true" : "false");
+    bgmToggle.setAttribute("aria-label", on ? "背景音乐：播放中，点击静音" : "背景音乐：关闭，点击播放");
+  }
+
+  function initBgm() {
+    if (!bgm) return;
+    var urls = [];
+    try {
+      urls.push(new URL("assets/audio/bgm.mp3", window.location.href).href);
+    } catch (e) {}
+    urls.push(
+      "https://assets.mixkit.co/music/preview/mixkit-driving-ambient-138.mp3",
+      "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"
+    );
+    var idx = 0;
+    var readyOnce = false;
+    var loadTimer = null;
+
+    function markReady() {
+      if (readyOnce) return;
+      readyOnce = true;
+      setBgmStatus("音乐：已就绪（默认不自动播放，需要时点右下角 BGM）");
+    }
+
+    function clearTimer() {
+      if (loadTimer) {
+        clearTimeout(loadTimer);
+        loadTimer = null;
+      }
+    }
+
+    function tryNext() {
+      clearTimer();
+      if (idx >= urls.length) {
+        setBgmStatus("音乐：加载失败。请把 bgm.mp3 放入 assets/audio/ 后刷新，或 npm start 用 http 打开");
+        return;
+      }
+      var url = urls[idx];
+      bgm.removeAttribute("src");
+      bgm.src = url;
+      if (typeof bgm.load === "function") bgm.load();
+
+      function cleanup() {
+        clearTimer();
+        bgm.removeEventListener("error", onErr);
+        bgm.removeEventListener("canplay", onCanPlay);
+      }
+
+      function onErr() {
+        cleanup();
+        idx++;
+        tryNext();
+      }
+
+      function onCanPlay() {
+        cleanup();
+        markReady();
+      }
+
+      bgm.addEventListener("error", onErr, { once: true });
+      bgm.addEventListener("canplay", onCanPlay, { once: true });
+
+      loadTimer = setTimeout(function () {
+        cleanup();
+        idx++;
+        tryNext();
+      }, 2500);
+    }
+
+    tryNext();
+  }
+
+  function tryPlayBgm() {
+    if (!bgm) return;
+    bgm.volume = 0.3;
+    var p = bgm.play();
+    if (p && typeof p.then === "function") {
+      p.then(syncBgmButton).catch(function () {
+        setBgmStatus("音乐：浏览器拦截自动播放，请点右下角 BGM");
+        syncBgmButton();
+      });
+    } else {
+      syncBgmButton();
+    }
+  }
+
+  initBgm();
+
+  if (bgmToggle && bgm) {
+    bgmToggle.addEventListener("click", function () {
+      playClick();
+      if (bgm.paused) tryPlayBgm();
+      else {
+        bgm.pause();
+        syncBgmButton();
+      }
+    });
+    bgm.addEventListener("play", syncBgmButton);
+    bgm.addEventListener("pause", syncBgmButton);
+  }
+  syncBgmButton();
+
+  ["mascot-walk-m", "mascot-walk-f", "mascot-global-m", "mascot-global-f"].forEach(function (id) {
+    var c = document.getElementById(id);
+    if (c) mascots.push(c);
+  });
+  startMascotLoop();
+
+  const BANK = [
+    { who: "早八教务分身", line: "系统检测到你昨晚在 IDE 里待了 4 小时。温馨提示：睡眠是合法的。", ask: "面对「早八 + 通宵」组合，最优校园解法是？", choices: ["把闹钟备注改成「再睡就会挂」", "赌第一节不点名", "跟室友口头签互助到课协议", "把第一节当 REM 睡眠延续"], ok: 2 },
+    { who: "组会翻译官", line: "导师：「这个不难，下周给我看一下。」", ask: "这句话在学术语境下，真实含义最接近？", choices: ["真的不难，随便写写", "难不难你心里要有数", "下周是哪一周，由课题组历法决定", "他在说别的组，你听错了"], ok: 2 },
+    { who: "AI 伦理（梗版）", line: "大模型润色了 Discussion，被查重标成「疑似 AI 风格」。", ask: "最「人工智能学院」的应对是？", choices: ["说是模型在模仿你，不是你模仿模型", "故意加两个错别字证明是人类", "老实重写，想清楚论文到底想说啥", "训练私有反查重模型（不建议）"], ok: 2 },
+    { who: "食堂调度器", line: "午餐高峰：排队长度服从「看得见但吃不到」分布。", ask: "哪种策略最像「工程思维」？", choices: ["选最短队——忽略窗口手速差异", "错峰：11:00 或 13:30，用时间换熵减", "同时排两队，赢的是阿姨", "点外卖，让无人机替你焦虑"], ok: 1 },
+    { who: "选课 CDN", line: "教务系统：502。你的心：也 502 了。", ask: "系统崩溃时，成熟本科生会？", choices: ["疯狂刷新直到手指获得人类 DDoS 称号", "喝茶等待，相信缓存最终会一致", "去打印店求神问卜", "写脚本抢课（先看清校规）"], ok: 1 },
+    { who: "赛博兼职雷达", line: "群里：「线上标注，日结，会用电脑。」", ask: "哪一条最能先判断「靠不靠谱」？", choices: ["看群名是不是火星文", "问清内容、报酬结算、信息用途", "先交押金证明诚意", "相信月入过万截图，P 图也是劳动"], ok: 1 },
+    { who: "实验玄学局", line: "Loss 不降反降（指你的心情）。", ask: "下一步哪项最像「正规军」？", choices: ["随机种子改成室友生日", "检查数据、学习率、过拟合，再做小消融", "群里发「玄学求过」接龙", "给服务器磕头（仅精神层面）"], ok: 1 },
+    { who: "人工智能学院灵魂拷问", line: "迎新晚会：AI 不能取代什么？", ask: "选一个「搞笑但有那么点道理」的答案：", choices: ["更会糊弄的小组作业分工", "辅导员突然点名时的走位", "对 ddl 既恨又爱的复杂感情", "以上都对，除了你的绩点"], ok: 3 },
+    { who: "图书馆占座学", line: "桌上只有一本书，人已经「薛定谔」了两小时。", ask: "最体面的处理思路是？", choices: ["直接收走书，替天行道", "找管理员或按馆规处理，避免私刑", "发朋友圈挂人，让舆论判案", "在旁边大声外放网课以示抗议"], ok: 1 },
+    { who: "宿舍 23:00 协议", line: "室友开黑，你在赶 ddl。", ask: "优先尝试哪种沟通？", choices: ["戴降噪耳机然后忍到心梗", "约定安静时段/戴耳机，互相留台阶", "以牙还牙外放唢呐", "写脚本远程关他路由器"], ok: 1 },
+    { who: "校园网观测站", line: "Wi‑Fi 图标满格，网页转圈像星系自转。", ask: "第一反应最像「排障」？", choices: ["怀疑地球自转变慢", "换 DNS、关代理、重启网卡/热点对照", "砸路由器（赔偿自负）", "认为是对面宿舍在挖矿"], ok: 1 },
+    { who: "体测生存模拟", line: "长跑最后一圈：肺在燃烧，尊严在掉线。", ask: "哪种态度最健康？", choices: ["考前突击熬夜然后硬顶", "提前练+量力而行，安全完赛", "找人代跑（违规且危险）", "申请免测造假病历"], ok: 1 },
+    { who: "打印店宇宙", line: "论文截止前 1 小时，店里排队像春运。", ask: "工程化做法是？", choices: ["提前打印+PDF 预检页码", "相信「5 分钟一定能排到」", "打印成双面却交单面要求", "用彩色打印黑白内容以示富有"], ok: 0 },
+    { who: "快递站迷宫", line: "取件码像验证码，货架像随机洗牌。", ask: "最省时间的策略？", choices: ["到了再现场学规则", "先看短信/小程序分区，错峰取件", "让无人机飞进驿站（不现实）", "每次取件都重新注册账号"], ok: 1 },
+    { who: "英文摘要地狱", line: "翻译软件把「创新点」译成「新奇点」。", ask: "提交前更靠谱的是？", choices: ["全篇机翻一键提交", "自己读懂再改术语，必要时请同学/老师把关", "把摘要删掉只留关键词", "用 emoji 代替专业名词"], ok: 1 },
+    { who: "奖学金概率论", line: "综测公式：活动分 + 成绩 + 神秘加成。", ask: "长期策略更像？", choices: ["只在公示期才关心规则", "读清楚办法，成绩与材料两手抓", "相信「关系硬就行」", "每学期最后一天狂补证明"], ok: 1 },
+    { who: "社团招新滤镜", line: "学长：「不累，一周一次。」", ask: "这句的贝叶斯更新应该是？", choices: ["先验全信", "追问真实工时与考核，再决定投入", "加入后再退社，沉没成本当学费", "认为学长在凡尔赛"], ok: 1 },
+    { who: "实验室安全梗", line: "有人想「就接一下线」，不穿绝缘鞋。", ask: "正确画风是？", choices: ["概率低就没事", "按规程来，安全不是形式主义", "先拍短视频再操作", "让学弟先试"], ok: 1 },
+    { who: "期末周相对论", line: "一周七门，时间膨胀。", ask: "哪种复习顺序更理性？", choices: ["先学最喜欢的科目逃避难的", "按学分/难度/截止排优先级，番茄钟切块", "通宵顺序随机游走", "先整理桌面配色再学习"], ok: 1 },
+    { who: "实习 offer 博弈", line: "HR：「我们会培养你。」", ask: "学生侧最该核实的是？", choices: ["办公绿植品种", "岗位职责、薪资结构、试用期与成长路径", "公司楼下奶茶甜度", "工位离厕所距离"], ok: 1 },
+    { who: "保研谣言过滤器", line: "群里：「今年政策大变！」", ask: "你应该？", choices: ["立刻焦虑转发十条", "以学院官方文件/教务为准，交叉验证", "相信匿名账号独家爆料", "按去年学长口述执行"], ok: 1 },
+    { who: "洗澡热水调度", line: "晚 10 点浴室：人比蒸汽还多。", ask: "哪种策略像「优化算法」？", choices: ["硬挤，直到滑倒", "错峰或早起，时间换体验", "在宿舍用凉水意志胜利", "抢喷头靠嗓门"], ok: 1 },
+    { who: "答辩 PPT 玄学", line: "导师：「少字多图。」你：字多到像论文复印。", ask: "更合适的做法是？", choices: ["把论文全文贴进备注", "每页一个观点，图表服务叙事，预演计时", "动画加到 CPU 报警", "字体缩小到显微镜级"], ok: 1 },
+    { who: "小组作业黑暗森林", line: "三人小组，两人消失。", ask: "最先做的应是？", choices: ["群里发长语音情绪输出", "明确分工与截止时间，留书面记录", "独自全包然后内心记账", "假装退课"], ok: 1 },
+    { who: "选课避雷针", line: "学长：「这门给分好。」你：「我听不懂。」", ask: "选课最该匹配的是？", choices: ["只看口碑不看先修", "兴趣 + 基础 + 时间负荷综合评估", "选最早开抢的那门", "谁抢到我选谁"], ok: 1 },
+    { who: "心理健康弹窗", line: "连续一周情绪低落、失眠、注意力崩。", ask: "更合适的应对是？", choices: ["自我诊断为懒", "寻求心理咨询/医院帮助，和信任的人聊聊", "靠咖啡把情绪压下去", "卸载所有社交软件假装好了"], ok: 1 },
+    { who: "开源协议入门", line: "你 fork 了代码商用，LICENSE 写着 GPL。", ask: "最需要注意？", choices: ["GitHub 星星多就行", "阅读许可证义务（如衍生作品开源等），合规使用", "把作者名改成自己", "认为学校内使用不算商用"], ok: 1 },
+    { who: "数据标注流水线", line: "老板说「按感觉标就行」。", ask: "从 ML 角度哪项最关键？", choices: ["标得越快越好", "统一标注规范、抽检与一致性，减少噪声", "每人一套标准，最后投票", "随机标注增加数据多样性"], ok: 1 },
+    { who: "论文插图审美", line: "导师：「这图不像论文，像 PPT。」", ask: "更学术的做法？", choices: ["用彩虹色渐变表达严肃", "统一字体与配色，坐标轴可读，矢量导出", "截图分辨率随缘", "3D 旋转展示一切"], ok: 1 },
+    { who: "校规与爬虫", line: "你想爬教务课表做 App。", ask: "优先考虑的边界是？", choices: ["能爬就能用", "读用户协议/信息安全规定，避免违规与过载", "用同学账号批量登录", "分布式攻击服务器"], ok: 1 },
+    { who: "GPU 排队诗", line: "集群：你的任务在队列里写诗。", ask: "更专业的姿势是？", choices: ["每 10 秒提交一次同样任务", "检查资源请求、日志与队列策略，优化批次", "ssh 进去删别人任务", "相信「明天一定跑完」"], ok: 1 },
+    { who: "人工智能学院日常", line: "同学：「你这模型过拟合了。」你：「我这是个性化。」", ask: "这句玩笑背后，哪条最对？", choices: ["过拟合是好事", "泛化才是目标，要验证集与正则等手段", "数据越多越不会过拟合", "名字越长越准"], ok: 1 },
+    { who: "毕业典礼彩排", line: "学士服像袍子，帽子总掉。", ask: "这一刻最重要的是？", choices: ["帽子角度是否网红", "与家人朋友分享完成学业的仪式感（以及别摔）", "抢镜比耶十连拍", "把拨穗当成武器挥舞"], ok: 1 }
+  ];
+
+  function shuffle(a) {
+    const x = a.slice();
+    for (let i = x.length - 1; i > 0; i--) {
+      const j = (Math.random() * (i + 1)) | 0;
+      const t = x[i]; x[i] = x[j]; x[j] = t;
+    }
+    return x;
+  }
+
+  function shuffleQuestion(item) {
+    const pairs = item.choices.map((text, idx) => ({ text, k: idx }));
+    const sh = shuffle(pairs);
+    const correct = sh.findIndex((p) => p.k === item.ok);
+    if (correct < 0) fail("题库答案索引异常：" + item.ask);
+    return {
+      who: item.who,
+      line: item.line,
+      ask: item.ask,
+      choices: sh.map((p) => p.text),
+      ok: correct
+    };
+  }
+
+  function ending(score, max) {
+    const r = score / max;
+    if (r >= 0.9) return { role: "清醒型赛博学籍", txt: "梗里能抓知识点，建议兼任班级「人工常识智能」接口。" };
+    if (r >= 0.65) return { role: "稳健型校园 patch", txt: "大错不犯、小梗照接，适合在群里当理性担当。" };
+    if (r >= 0.4) return { role: "体验式摸鱼炼丹师", txt: "分数一般快乐超标。开玩笑可以，协议要认真看。" };
+    return { role: "系统提示：请重启咖啡因", txt: "没关系，再玩一次题目会洗牌，人生也可以重采样。" };
+  }
+
+  const ui = {
+    intro: document.getElementById("s-intro"),
+    quiz: document.getElementById("s-quiz"),
+    out: document.getElementById("s-out"),
+    who: document.getElementById("who"),
+    line: document.getElementById("line"),
+    ask: document.getElementById("ask"),
+    opts: document.getElementById("opts"),
+    next: document.getElementById("next"),
+    fill: document.getElementById("fill"),
+    cnt: document.getElementById("cnt"),
+    pbar: document.getElementById("pbar"),
+    num: document.getElementById("num"),
+    max: document.getElementById("max"),
+    role: document.getElementById("role"),
+    txt: document.getElementById("txt")
+  };
+
+  (function checkDom() {
+    var map = { intro: "s-intro", quiz: "s-quiz", out: "s-out", who: "who", line: "line", ask: "ask", opts: "opts", next: "next", fill: "fill", cnt: "cnt", pbar: "pbar", num: "num", max: "max", role: "role", txt: "txt" };
+    for (var k in map) {
+      if (!ui[k]) fail("缺少 #" + map[k]);
+    }
+  })();
+
+  let phaseDecks = [];
+  let phaseIdx = 0;
+  let totalQuestions = 0;
+  let i = 0;
+  let score = 0;
+  let locked = false;
+
+  var playerName = "";
+  var playerClass = "";
+  var playerStudentId = "";
+
+  function readProfileFromForm() {
+    var n = document.getElementById("field-name");
+    var c = document.getElementById("field-class");
+    var s = document.getElementById("field-student-id");
+    return {
+      name: n && n.value ? String(n.value).trim() : "",
+      className: c && c.value ? String(c.value).trim() : "",
+      studentId: s && s.value ? String(s.value).trim() : "",
+    };
+  }
+
+  function validateProfile() {
+    var err = document.getElementById("field-err");
+    var p = readProfileFromForm();
+    if (!p.name) {
+      if (err) err.textContent = "请填写姓名";
+      return false;
+    }
+    if (!p.className) {
+      if (err) err.textContent = "请填写班级";
+      return false;
+    }
+    if (!p.studentId) {
+      if (err) err.textContent = "请填写学号";
+      return false;
+    }
+    if (err) err.textContent = "";
+    return true;
+  }
+
+  function submitResult() {
+    var el = document.getElementById("submit-status");
+    if (el) el.textContent = "";
+    var n = totalQuestions;
+    if (typeof fetch === "undefined") {
+      if (el) el.textContent = "当前环境无法提交成绩。";
+      return;
+    }
+    try {
+      if (location.protocol === "file:") {
+        if (el) el.textContent = "未使用服务器打开，成绩未上传。请在本目录运行 npm start 后访问 http://localhost:5173";
+        return;
+      }
+    } catch (e0) {}
+    fetch("/api/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: playerName,
+        className: playerClass,
+        studentId: playerStudentId,
+        score: score,
+        maxScore: n,
+        role: ui.role.textContent,
+      }),
+    })
+      .then(function (r) {
+        if (!r.ok) throw new Error("http " + r.status);
+        return r.json();
+      })
+      .then(function (j) {
+        if (el) el.textContent = j.ok ? "成绩已提交后台，可由管理员导出 Excel。" : "";
+      })
+      .catch(function () {
+        if (el) el.textContent = "提交失败（请确认已用 npm start 启动服务）。";
+      });
+  }
+
+  function currentDeck() {
+    return phaseDecks[phaseIdx] || [];
+  }
+
+  function phaseOffsets() {
+    var o = 0;
+    for (var p = 0; p < phaseIdx; p++) {
+      if (phaseDecks[p]) o += phaseDecks[p].length;
+    }
+    return o;
+  }
+
+  function show(el) {
+    ui.intro.classList.toggle("on", el === ui.intro);
+    ui.quiz.classList.toggle("on", el === ui.quiz);
+    ui.out.classList.toggle("on", el === ui.out);
+  }
+
+  function build() {
+    const raw = shuffle(BANK.slice());
+    const n = raw.length;
+    const base = Math.floor(n / 3);
+    const rem = n % 3;
+    const l0 = base + (rem > 0 ? 1 : 0);
+    const l1 = base + (rem > 1 ? 1 : 0);
+    phaseDecks = [
+      shuffle(raw.slice(0, l0).map(shuffleQuestion)),
+      shuffle(raw.slice(l0, l0 + l1).map(shuffleQuestion)),
+      shuffle(raw.slice(l0 + l1).map(shuffleQuestion))
+    ];
+    phaseIdx = 0;
+    i = 0;
+    totalQuestions = n;
+  }
+
+  function updatePhaseStrip() {
+    var ladder = document.getElementById("phase-ladder");
+    if (!ladder) return;
+    var tiers = ladder.querySelectorAll(".phase-tier");
+    for (var t = 0; t < 3; t++) {
+      var el = tiers[t];
+      if (!el) continue;
+      el.classList.remove("done", "current", "future");
+      if (t < phaseIdx) el.classList.add("done");
+      else if (t === phaseIdx) el.classList.add("current");
+      else el.classList.add("future");
+    }
+  }
+
+  function progress() {
+    const cur = currentDeck();
+    const n = cur.length;
+    const pct = totalQuestions ? Math.round((phaseOffsets() + i) / totalQuestions * 100) : 0;
+    ui.fill.style.width = pct + "%";
+    ui.cnt.textContent = "第 " + (phaseIdx + 1) + "/3 关 · " + (i + 1) + " / " + n;
+    ui.pbar.setAttribute("aria-valuenow", String(pct));
+    var roundLabel = document.getElementById("round-label");
+    if (roundLabel) {
+      var names = ["日常与教务", "科研与论文", "综合与毕业"];
+      roundLabel.textContent = "第 " + (phaseIdx + 1) + " 关 · " + names[phaseIdx];
+    }
+    updatePhaseStrip();
+  }
+
+  function render() {
+    locked = false;
+    ui.next.style.display = "none";
+    const q = currentDeck()[i];
+    ui.who.textContent = q.who;
+    ui.line.textContent = q.line;
+    ui.ask.textContent = q.ask;
+    ui.opts.innerHTML = "";
+    q.choices.forEach((t, idx) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "opt";
+      b.textContent = String.fromCharCode(65 + idx) + ". " + t;
+      b.dataset.idx = String(idx);
+      b.addEventListener("click", pick);
+      ui.opts.appendChild(b);
+    });
+    progress();
+  }
+
+  function pick(e) {
+    if (locked) return;
+    playClick();
+    locked = true;
+    const idx = +e.currentTarget.dataset.idx;
+    const q = currentDeck()[i];
+    ui.opts.querySelectorAll(".opt").forEach((btn, j) => {
+      btn.disabled = true;
+      if (j === q.ok) btn.classList.add("ok");
+      else if (j === idx && idx !== q.ok) btn.classList.add("bad");
+      else btn.classList.add("dim");
+    });
+    if (idx === q.ok) score += 1;
+    ui.next.style.display = "block";
+    const pct = totalQuestions ? Math.round((phaseOffsets() + i + 1) / totalQuestions * 100) : 0;
+    ui.fill.style.width = pct + "%";
+  }
+
+  function finishQuiz() {
+    const n = totalQuestions;
+    ui.num.textContent = String(score);
+    ui.max.textContent = String(n);
+    const e = ending(score, n);
+    ui.role.textContent = e.role;
+    ui.txt.textContent = e.txt;
+    var gate = document.getElementById("phase-gate");
+    if (gate) {
+      gate.classList.remove("on");
+      gate.setAttribute("aria-hidden", "true");
+    }
+    show(ui.out);
+    submitResult();
+  }
+
+  function showPhaseGate() {
+    var gate = document.getElementById("phase-gate");
+    var title = document.getElementById("phase-gate-title");
+    var sub = document.getElementById("phase-gate-sub");
+    if (!gate || !title || !sub) return;
+    var names = ["日常与教务", "科研与论文", "综合与毕业"];
+    title.textContent = "第 " + (phaseIdx + 1) + " 关 · " + names[phaseIdx] + " 完成";
+    var nextName = names[phaseIdx + 1];
+    sub.innerHTML = "即将进入 <span class=\"ph-next-name\">第 " + (phaseIdx + 2) + " 关 · " + nextName + "</span>";
+    gate.setAttribute("aria-hidden", "false");
+    gate.classList.add("on");
+    ui.next.style.display = "none";
+  }
+
+  function continuePhase() {
+    playClick();
+    var gate = document.getElementById("phase-gate");
+    if (gate) {
+      gate.classList.remove("on");
+      gate.setAttribute("aria-hidden", "true");
+    }
+    phaseIdx += 1;
+    i = 0;
+    render();
+  }
+
+  function advance() {
+    playClick();
+    i += 1;
+    const cur = currentDeck();
+    if (i >= cur.length) {
+      if (phaseIdx < 2) {
+        showPhaseGate();
+        return;
+      }
+      finishQuiz();
+      return;
+    }
+    render();
+  }
+
+  document.getElementById("go").addEventListener("click", function () {
+    playClick();
+    if (!validateProfile()) return;
+    var p = readProfileFromForm();
+    playerName = p.name;
+    playerClass = p.className;
+    playerStudentId = p.studentId;
+    score = 0;
+    i = 0;
+    var gate = document.getElementById("phase-gate");
+    if (gate) {
+      gate.classList.remove("on");
+      gate.setAttribute("aria-hidden", "true");
+    }
+    build();
+    show(ui.quiz);
+    render();
+  });
+
+  ui.next.addEventListener("click", advance);
+
+  var phaseNextBtn = document.getElementById("phase-next");
+  if (phaseNextBtn) phaseNextBtn.addEventListener("click", continuePhase);
+
+  document.getElementById("again").addEventListener("click", function () {
+    playClick();
+    var st = document.getElementById("submit-status");
+    if (st) st.textContent = "";
+    score = 0;
+    i = 0;
+    var gate = document.getElementById("phase-gate");
+    if (gate) {
+      gate.classList.remove("on");
+      gate.setAttribute("aria-hidden", "true");
+    }
+    build();
+    show(ui.quiz);
+    render();
+  });
+
+  document.getElementById("copy").addEventListener("click", async function () {
+    playClick();
+    const n = +ui.max.textContent || totalQuestions;
+    const lines = [
+      "【赛博校园生存指南】" + score + "/" + n + " 分",
+      playerName ? "姓名：" + playerName + "　班级：" + playerClass + "　学号：" + playerStudentId : "",
+      "人设：" + ui.role.textContent,
+      "（人工智能学院娱乐答题）",
+    ].filter(Boolean);
+    const blob = lines.join("\n");
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(blob);
+        alert("已复制到剪贴板");
+      } else throw new Error("no clipboard");
+    } catch {
+      prompt("长按复制：", blob);
+    }
+  });
+  } catch (e) {
+    if (fatal) {
+      fatal.style.display = "block";
+      fatal.textContent = "页面脚本未加载完整：" + (e && e.message ? e.message : String(e));
+    }
+    if (typeof console !== "undefined" && console.error) console.error(e);
+  }
+})();
+  </script>
+</body>
+</html>

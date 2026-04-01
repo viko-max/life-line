@@ -1,0 +1,19 @@
+{
+  "name": "lifeline",
+  "version": "1.0.0",
+  "description": "",
+  "scripts": {
+    "test": "node _check-syntax.js && node test-quiz.js",
+    "start": "node server.js",
+    "serve-static": "npx --yes serve -l 5173 ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^4.22.1",
+    "jsdom": "^24.1.3",
+    "xlsx": "^0.18.5"
+  }
+}

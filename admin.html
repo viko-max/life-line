@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>成绩导出 · 赛博校园生存指南</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, "Segoe UI", "PingFang SC", sans-serif;
+      max-width: 28rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      color: #1a1a1a;
+      line-height: 1.5;
+    }
+    h1 { font-size: 1.15rem; margin: 0 0 0.75rem; }
+    p { color: #555; font-size: 0.9rem; margin: 0 0 1rem; }
+    label { display: block; font-size: 0.85rem; margin-bottom: 0.35rem; font-weight: 600; }
+    input {
+      width: 100%;
+      padding: 0.55rem 0.65rem;
+      font-size: 1rem;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+    }
+    button {
+      width: 100%;
+      padding: 0.65rem;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #fff;
+      background: #c45c3a;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(1.05); }
+    .hint { font-size: 0.8rem; color: #777; margin-top: 1rem; }
+    code { font-size: 0.78rem; word-break: break-all; }
+  </style>
+</head>
+<body>
+  <h1>导出答题记录（Excel）</h1>
+  <p>请输入与服务器配置一致的管理密钥，然后下载汇总表。</p>
+  <form id="f" method="get" action="/api/export.xlsx">
+    <label for="token">管理密钥</label>
+    <input id="token" name="token" type="password" autocomplete="off" placeholder="默认 changeme，生产请改环境变量" required />
+    <button type="submit">下载 .xlsx</button>
+  </form>
+  <p class="hint">
+    命令行启动时可设置：<code>set LIFELINE_ADMIN_TOKEN=你的密钥</code>（Windows）后运行
+    <code>npm start</code>。勿把密钥提交到公开仓库。
+  </p>
+</body>
+</html>
